@@ -1,0 +1,14 @@
+packages:
+  "framer-motion": "For page transitions and scroll-triggered animations"
+  "clsx": "For class merging in UI components"
+  "tailwind-merge": "For class merging in UI components"
+  "react-hook-form": "For contact form state management"
+  "@hookform/resolvers": "For contact form Zod validation"
+  "zod": "For contact form schema validation"
+
+images: []
+
+notes:
+  - Static frontend site only, no backend API calls implemented as per instructions.
+  - Using react-hook-form + zod for the contact form with simulated submission.
+  - Relying on native smooth scrolling and section IDs for navigation.
