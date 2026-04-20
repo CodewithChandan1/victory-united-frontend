@@ -5,42 +5,42 @@ import { useState } from "react";
 const MEDIA_ITEMS = [
   {
     type: "image",
-    src: "/assets/playofaction/WhatsApp Image 2026-04-14 at 1.21.58 PM (1).jpeg",
+    src: "/assets/playofaction/WhatsApp-Image-2026-04-14-at-1.21.58-PM-.jpeg",
     title: "Training Action"
   },
   {
     type: "image", 
-    src: "/assets/playofaction/WhatsApp Image 2026-04-14 at 1.21.58 PM.jpeg",
+    src: "/assets/playofaction/WhatsApp-Image-2026-04-14-at-1.21.58-PM.jpeg",
     title: "Match Moment"
   },
   // {
   //   type: "image",
-  //   src: "/assets/playofaction/WhatsApp Image 2026-04-14 at 1.21.59 PM.jpeg", 
+  //   src: "/assets/playofaction/WhatsApp-Image-2026-04-14-at-1.21.59-PM.jpeg", 
   //   title: "Team Spirit"
   // },
   // {
   //   type: "video",
-  //   src: "/assets/playofaction/WhatsApp Video 2026-04-14 at 1.21.59 PM.mp4",
+  //   src: "/assets/playofaction/WhatsApp-Video-2026-04-14-at-1.21.59-PM.mp4",
   //   title: "Training Highlights"
   // },
   {
     type: "video",
-    src: "/assets/playofaction/WhatsApp Video 2026-04-14 at 1.22.00 PM.mp4",
+    src: "/assets/playofaction/WhatsApp-Video-2026-04-14-at-1.22.00-PM.mp4",
     title: "Skills in Action"
   },
   {
     type: "video", 
-    src: "/assets/playofaction/WhatsApp Video 2026-04-14 at 1.22.01 PM.mp4",
+    src: "/assets/playofaction/WhatsApp-Video-2026-04-14-at-1.22.01-PM.mp4",
     title: "Match Highlights"
   },
   {
     type: "video",
-    src: "/assets/playofaction/WhatsApp Video 2026-04-14 at 1.22.03 PM.mp4",
+    src: "/assets/playofaction/WhatsApp-Video-2026-04-14-at-1.22.03-PM.mp4",
     title: "Team Practice"
   },
   {
     type: "video",
-    src: "/assets/playofaction/WhatsApp Video 2026-04-14 at 1.22.06 PM.mp4", 
+    src: "/assets/playofaction/WhatsApp-Video-2026-04-14-at-1.22.06-PM.mp4", 
     title: "Victory Moments"
   }
 ];

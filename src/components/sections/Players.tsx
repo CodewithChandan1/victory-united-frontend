@@ -17,7 +17,7 @@ const convertApiPlayer = (apiPlayer: ApiPlayer): Player => ({
   name: apiPlayer.name,
   age: apiPlayer.ageGroup,
   pos: apiPlayer.position,
-  img: apiPlayer.imageUrl || "/assets/images/placeholder.jpg"
+  img: apiPlayer.imageUrl || "/assets/images/12/Ayushunder12.jpeg"
 });
 
 // Fallback data in case API fails

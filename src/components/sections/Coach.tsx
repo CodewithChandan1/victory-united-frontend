@@ -18,7 +18,7 @@ const convertApiCoach = (apiCoach: ApiCoach): Coach => ({
   id: apiCoach._id,
   name: apiCoach.name,
   role: apiCoach.role,
-  img: apiCoach.imageUrl || "/coach-placeholder.png",
+  img: apiCoach.imageUrl || "/assets/images/coach/suraj.jpeg",
   speciality: apiCoach.description || "Dedicated to developing young football talent.",
   experienceYears: apiCoach.experienceYears,
   isHeadCoach: apiCoach.isHeadCoach
