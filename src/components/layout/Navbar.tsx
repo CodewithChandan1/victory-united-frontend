@@ -18,21 +18,50 @@ const NAV_LINKS = [
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
+
+    const observerOptions = {
+      root: null,
+      rootMargin: "-20% 0px -70% 0px",
+      threshold: 0,
+    };
+
+    const observerCallback = (entries: any[]) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id);
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(observerCallback, observerOptions);
+    const sections = document.querySelectorAll("section[id]");
+    sections.forEach((section) => observer.observe(section));
+
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      sections.forEach((section) => observer.unobserve(section));
+    };
   }, []);
 
   const scrollToSection = (href: string) => {
     setMobileMenuOpen(false);
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+    
+    // Use a small timeout to ensure the state change is processed
+    // before the scroll animation starts.
+    setTimeout(() => {
+      const id = href.replace("#", "");
+      const element = document.getElementById(id);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+    }, 10);
   };
 
   return (
@@ -70,7 +99,12 @@ export function Navbar() {
             <button
               key={link.name}
               onClick={() => scrollToSection(link.href)}
-              className="px-4 py-2 text-sm font-semibold text-foreground hover:text-primary transition-colors rounded-lg hover:bg-white/50 hover:backdrop-blur-sm"
+              className={cn(
+                "px-4 py-2 text-sm font-semibold transition-all rounded-lg hover:bg-white/50",
+                activeSection === link.href.replace("#", "")
+                  ? "text-primary bg-white/50 shadow-sm"
+                  : "text-foreground hover:text-primary"
+              )}
             >
               {link.name}
             </button>
@@ -94,14 +128,19 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white/70 backdrop-blur-xl border-t border-white/40 overflow-hidden"
+            className="md:hidden bg-white/95 backdrop-blur-xl border-t border-white/40 overflow-hidden shadow-2xl"
           >
             <nav className="flex flex-col p-4 gap-2">
               {NAV_LINKS.map((link) => (
                 <button
                   key={link.name}
                   onClick={() => scrollToSection(link.href)}
-                  className="w-full text-left px-4 py-3 text-sm font-bold text-foreground hover:text-primary hover:bg-white/60 rounded-lg transition-all"
+                  className={cn(
+                    "w-full text-left px-4 py-3 text-sm font-bold transition-all rounded-lg",
+                    activeSection === link.href.replace("#", "")
+                      ? "bg-primary/10 text-primary"
+                      : "text-foreground hover:text-primary hover:bg-white/60"
+                  )}
                 >
                   {link.name}
                 </button>
